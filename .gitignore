@@ -1,0 +1,9 @@
+build/
+build-linux/
+tools/results/*.json
+tools/results/*.jsonl
+tools/results/*.csv
+tools/results/latest_summary.json
+tools/results/latest_timeline.json
+tools/results/latest_status.json
+__pycache__/

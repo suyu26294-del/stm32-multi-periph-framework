@@ -1,0 +1,163 @@
+:root {
+  --bg: #071019;
+  --panel: #0f1c2a;
+  --panel-2: #12283a;
+  --text: #ebf3fb;
+  --muted: #9fb3c8;
+  --line: #23374d;
+  --accent: #58d6ff;
+  --accent-2: #ff9f68;
+  --good: #79e0a3;
+  --bad: #ff7b72;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "PingFang SC", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(88, 214, 255, 0.18), transparent 30%),
+    radial-gradient(circle at top right, rgba(255, 159, 104, 0.15), transparent 24%),
+    linear-gradient(180deg, #071019, #0a1621 45%, #08131d);
+  color: var(--text);
+}
+
+.page {
+  width: min(1180px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 32px 0 56px;
+}
+
+.hero,
+.status-grid,
+.charts,
+.scenario-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.hero {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  max-width: 720px;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #7cf0e8);
+  color: #041018;
+  padding: 14px 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.status-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-bottom: 20px;
+}
+
+.scenario-grid {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-bottom: 20px;
+}
+
+.charts {
+  grid-template-columns: 1fr;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(15, 28, 42, 0.95), rgba(9, 20, 31, 0.95));
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+}
+
+.big {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.scenario-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pill {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pass {
+  background: rgba(121, 224, 163, 0.12);
+  color: var(--good);
+}
+
+.fail {
+  background: rgba(255, 123, 114, 0.12);
+  color: var(--bad);
+}
+
+.target-list {
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.ok {
+  color: var(--good);
+}
+
+.bad {
+  color: var(--bad);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+canvas {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}

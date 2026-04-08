@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>STM32 多外设框架看板</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">STM32F407 / FreeRTOS / Host Simulation</p>
+          <h1>多外设驱动与板级软件框架压测看板</h1>
+          <p class="subtitle">展示 UART DMA、I2C 恢复、CAN 高帧率通信、OLED 刷新与任务健康状态。</p>
+        </div>
+        <button id="runBench">运行压测</button>
+      </section>
+
+      <section class="status-grid">
+        <article class="card">
+          <h2>总状态</h2>
+          <div id="overallPass" class="big">-</div>
+          <p id="generatedAt">尚无结果</p>
+        </article>
+        <article class="card">
+          <h2>运行状态</h2>
+          <div id="runnerState" class="big">idle</div>
+          <p>通过本地 Python 服务触发压测</p>
+        </article>
+      </section>
+
+      <section>
+        <h2>场景摘要</h2>
+        <div id="scenarioCards" class="scenario-grid"></div>
+      </section>
+
+      <section class="charts">
+        <article class="card chart-card">
+          <h2>吞吐趋势</h2>
+          <canvas id="throughputChart" width="900" height="260"></canvas>
+        </article>
+        <article class="card chart-card">
+          <h2>时延与抖动</h2>
+          <canvas id="latencyChart" width="900" height="260"></canvas>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>最近时间线</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>时间</th>
+              <th>场景</th>
+              <th>吞吐</th>
+              <th>时延</th>
+              <th>错误</th>
+              <th>队列</th>
+            </tr>
+          </thead>
+          <tbody id="timelineBody"></tbody>
+        </table>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+  </html>
